@@ -148,19 +148,6 @@ To restore the default sample data at any time, open **Profile → App Settings 
 
 ---
 
-## Future Backend Integration
-
-All data access is abstracted behind service interfaces inside `services/` so UI screens never depend directly on mock files:
-
-- `services/providerService.ts` (`IProviderService`) → swap with REST/GraphQL provider & catalog APIs
-- `services/bookingService.ts` (`IBookingService`) → swap with booking, payment (e.g., Razorpay), and Socket.IO status APIs
-- `services/favoriteService.ts` (`IFavoriteService`) → swap with user favorites endpoint
-- `storage/storageService.ts` (`IStorageService`) → retain for local caching / tokens
-
-Planned integrations: Node.js + Express, MongoDB, real OTP authentication, Google Maps, Razorpay, Socket.IO, and push notifications.
-
----
-
 ## Notes & Troubleshooting
 
 - **`babel.config.js`**: Resolves `babel-preset-expo` from `expo`'s nested `node_modules` and configures `react-native-worklets/plugin` for Reanimated 4.x. This avoids requiring a separate top-level `babel-preset-expo` install.
